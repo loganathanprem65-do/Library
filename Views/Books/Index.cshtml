@@ -1,0 +1,52 @@
+﻿@model LibraryMVC.Models.BookIndexViewModel
+
+<h2>Library Books</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Add New Book</a>
+<a asp-controller="Students" asp-action="Create" class="btn btn-secondary mb-3">Add New Student</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model.Books)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>@(book.IsIssued ? "Issued" : "Available")</td>
+                <td>
+                    @if (!book.IsIssued)
+                    {
+                        <form asp-action="Issue" method="post" style="display:inline;">
+                            <input type="hidden" name="bookId" value="@book.BookId" />
+
+                            <select name="studentId" class="form-select d-inline w-auto" required>
+                                <option value="" disabled selected>Select Student</option>
+                                @foreach (var student in Model.Students)
+                                {
+                                    <option value="@student.StudentId">@student.Name</option>
+                                }
+                            </select>
+
+                            <button type="submit" class="btn btn-success">Issue</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-action="Return" method="post" style="display:inline;">
+                            <input type="hidden" name="bookId" value="@book.BookId" />
+                            <button type="submit" class="btn btn-danger">Return</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,19 @@
+﻿@model LibraryMVC.Models.Book
+
+<h2>Issue Book: @Model.Title</h2>
+
+<form asp-action="Issue" method="post">
+    <input type="hidden" name="bookId" value="@Model.BookId" />
+
+    <div class="form-group">
+        <label>Select Student</label>
+        <select name="studentId" class="form-control">
+            @foreach (var student in ViewBag.Students)
+            {
+                <option value="@student.StudentId">@student.Name</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Issue</button>
+</form>
