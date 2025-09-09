@@ -1,0 +1,11 @@
+﻿@model LibraryMVC.Models.BookIssue
+
+<h2>Return Book: @Model.Book.Title</h2>
+
+<p>Issued to: @Model.Student.Name</p>
+<p>Issue Date: @Model.IssueDate</p>
+
+<form asp-action="ReturnConfirmed" method="post">
+    <input type="hidden" name="issueId" value="@Model.IssueId" />
+    <button type="submit" class="btn btn-success">Return Book</button>
+</form>

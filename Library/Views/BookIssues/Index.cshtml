@@ -1,0 +1,33 @@
+﻿@model IEnumerable<LibraryMVC.Models.BookIssue>
+
+<h2>Issued Books</h2>
+<a asp-action="Issue" class="btn btn-primary">Issue a Book</a>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Student</th>
+            <th>Issue Date</th>
+            <th>Return Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var issue in Model)
+        {
+            <tr>
+                <td>@issue.Book?.Title</td>
+                <td>@issue.Student?.Name</td>
+                <td>@issue.IssueDate.ToString("dd-MM-yyyy")</td>
+                <td>@(issue.ReturnDate?.ToString("dd-MM-yyyy") ?? "Not Returned")</td>
+                <td>
+                    @if (issue.ReturnDate == null)
+                    {
+                        <a asp-action="Return" asp-route-id="@issue.IssueId" class="btn btn-danger">Return</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
